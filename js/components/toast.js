@@ -11,7 +11,7 @@
 let toastTimeoutId = null;
 
 export function toastMarkup() {
-    return `
+  return `
 		<div class="toast" role="status" aria-live="polite"></div>
 	`;
 }
@@ -23,21 +23,21 @@ export function toastMarkup() {
  * @returns {void}
  */
 export function toast(message) {
-    const element = document.querySelector(".toast");
+  const element = document.querySelector('.toast');
 
-    if (!element) {
-        return;
-    }
+  if (!element) {
+    return;
+  }
 
-    element.textContent = message;
-    element.classList.add("show");
+  element.textContent = message;
+  element.classList.add('show');
 
-    if (toastTimeoutId !== null) {
-        clearTimeout(toastTimeoutId);
-    }
+  if (toastTimeoutId !== null) {
+    clearTimeout(toastTimeoutId);
+  }
 
-    toastTimeoutId = setTimeout(() => {
-        element.classList.remove("show");
-        toastTimeoutId = null;
-    }, 2400);
+  toastTimeoutId = setTimeout(() => {
+    element.classList.remove('show');
+    toastTimeoutId = null;
+  }, 2400);
 }

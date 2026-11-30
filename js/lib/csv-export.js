@@ -15,35 +15,33 @@
  * @returns {void}
  */
 export function downloadCsv(filename, rows) {
-    const csv = rows
-        .map((row) =>
-            row
-                .map((value) => {
-                    const text = String(value);
-                    // Spreadsheet programs may evaluate cells beginning with formula
-                    // operators. Preserve the value as text when exporting such input.
-                    const safeText = /^[\s\uFEFF]*[=+@-]/u.test(text)
-                        ? "'" + text
-                        : text;
+  const csv = rows
+    .map((row) =>
+      row
+        .map((value) => {
+          const text = String(value);
+          // Spreadsheet programs may evaluate cells beginning with formula
+          // operators. Preserve the value as text when exporting such input.
+          const safeText = /^[\s\uFEFF]*[=+@-]/u.test(text) ? "'" + text : text;
 
-                    return `"${safeText.replaceAll('"', '""')}"`;
-                })
-                .join(","),
-        )
-        .join("\n");
+          return `"${safeText.replaceAll('"', '""')}"`;
+        })
+        .join(',')
+    )
+    .join('\n');
 
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
 
-    link.href = url;
-    link.download = filename;
+  link.href = url;
+  link.download = filename;
 
-    try {
-        document.body.appendChild(link);
-        link.click();
-    } finally {
-        link.remove();
-        URL.revokeObjectURL(url);
-    }
+  try {
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
 }

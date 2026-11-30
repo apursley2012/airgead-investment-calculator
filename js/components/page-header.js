@@ -9,18 +9,18 @@
 */
 
 export function renderPageHeaders() {
-    document.querySelectorAll("[data-page-header]").forEach((header) => {
-        if (!(header instanceof HTMLElement)) return;
-        const eyebrow = document.createElement("div");
-        const title = document.createElement("h1");
-        const lead = document.createElement("p");
+  document.querySelectorAll('[data-page-header]').forEach((header) => {
+    if (!(header instanceof HTMLElement)) return;
+    const eyebrow = document.createElement('div');
+    const title = document.createElement('h1');
+    const lead = document.createElement('p');
 
-        eyebrow.className = "eyebrow";
-        eyebrow.textContent = header.dataset.eyebrow;
-        title.textContent = header.dataset.title;
-        lead.className = "lead";
-        lead.textContent = header.dataset.description;
+    eyebrow.className = 'eyebrow';
+    eyebrow.textContent = header.dataset.eyebrow;
+    title.textContent = header.dataset.title;
+    lead.className = 'lead';
+    lead.textContent = header.dataset.description;
 
-        header.replaceChildren(eyebrow, title, lead);
-    });
+    header.replaceChildren(eyebrow, title, lead);
+  });
 }

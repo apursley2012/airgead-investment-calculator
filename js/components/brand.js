@@ -15,14 +15,14 @@
  * @returns {string} HTML for the home link and logo.
  */
 export function brandMarkup(root, { showName = false } = {}) {
-	const logoFile = "airgead-mark-light.png";
-	const name = showName ? "<span>Airgead Banking</span>" : "";
+  const logoFile = 'airgead-mark-light.png';
+  const name = showName ? '<span>Airgead Banking</span>' : '';
 
-	return `
+  return `
 		<a class="brand" href="${root}index.html">
 			<img
 				src="${root}assets/logo/${logoFile}"
-				alt="${showName ? "" : "Airgead home"}"
+				alt="${showName ? '' : 'Airgead home'}"
 			>
 			${name}
 		</a>
